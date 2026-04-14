@@ -1,5 +1,6 @@
 import json
 import os
+from datetime import datetime
 
 PRODUCT_FILE = "data/products.json"
 TRANSACTION_FILE = "data/transactions.json"
@@ -80,7 +81,11 @@ def create_transaction():
         print("Tidak ada transaksi.")
         return
 
-    transaction = {"items": cart, "total": total}
+    transaction = {
+        "items": cart,
+        "total": total,
+        "date": datetime.now().strftime("%Y-%m-%d"),
+    }
 
     transactions.append(transaction)
     save_data(TRANSACTION_FILE, transactions)
@@ -94,6 +99,9 @@ def create_transaction():
     print(f"TOTAL: Rp{total}")
 
 
+from datetime import datetime
+
+
 def sales_report():
     transactions = load_data(TRANSACTION_FILE)
 
@@ -101,12 +109,18 @@ def sales_report():
         print("Belum ada transaksi.")
         return
 
+    today = datetime.now().strftime("%Y-%m-%d")
+
     total_sales = 0
-    total_transactions = len(transactions)
+    total_transactions = 0
     product_summary = {}
 
     for trx in transactions:
+        if trx.get("date") != today:
+            continue
+
         total_sales += trx["total"]
+        total_transactions += 1
 
         for item in trx["items"]:
             name = item["name"]
@@ -117,17 +131,21 @@ def sales_report():
 
             product_summary[name] += qty
 
-    # cari produk terlaris
-    best_product = max(product_summary, key=product_summary.get)
+    print(f"\n=== LAPORAN HARI INI ({today}) ===")
 
-    print("\n=== LAPORAN PENJUALAN ===")
+    if total_transactions == 0:
+        print("Belum ada transaksi hari ini.")
+        return
+
     print(f"Total Transaksi: {total_transactions}")
     print(f"Total Penjualan: Rp{total_sales}")
+
+    best_product = max(product_summary, key=product_summary.get)
     print(f"Produk Terlaris: {best_product}")
 
-    print("\nDetail Penjualan:")
+    print("\nDetail:")
     for name, qty in product_summary.items():
-        print(f"{name}: {qty} terjual")
+        print(f"{name}: {qty}")
 
 
 def main():

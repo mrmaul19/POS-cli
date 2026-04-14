@@ -53,5 +53,27 @@
             }
         ],
         "total": 200000
+    },
+    {
+        "items": [
+            {
+                "name": "beras",
+                "qty": 2,
+                "subtotal": 140000
+            }
+        ],
+        "total": 140000,
+        "date": "2026-04-14"
+    },
+    {
+        "items": [
+            {
+                "name": "Gula",
+                "qty": 1,
+                "subtotal": 20000
+            }
+        ],
+        "total": 20000,
+        "date": "2026-04-14"
     }
 ]
