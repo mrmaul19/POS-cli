@@ -1,1 +1,57 @@
-[]
+[
+    {
+        "items": [
+            {
+                "name": "beras",
+                "qty": 2,
+                "subtotal": 140000
+            }
+        ],
+        "total": 140000
+    },
+    {
+        "items": [
+            {
+                "name": "Gula",
+                "qty": 4,
+                "subtotal": 80000
+            }
+        ],
+        "total": 80000
+    },
+    {
+        "items": [
+            {
+                "name": "Gula",
+                "qty": 5,
+                "subtotal": 100000
+            }
+        ],
+        "total": 100000
+    },
+    {
+        "items": [
+            {
+                "name": "beras",
+                "qty": 4,
+                "subtotal": 280000
+            }
+        ],
+        "total": 280000
+    },
+    {
+        "items": [
+            {
+                "name": "Gula",
+                "qty": 3,
+                "subtotal": 60000
+            },
+            {
+                "name": "beras",
+                "qty": 2,
+                "subtotal": 140000
+            }
+        ],
+        "total": 200000
+    }
+]

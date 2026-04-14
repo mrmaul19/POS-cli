@@ -43,12 +43,101 @@ def view_products():
         print(f"{p['id']}. {p['name']} - Rp{p['price']}")
 
 
+def create_transaction():
+    products = load_data(PRODUCT_FILE)
+    transactions = load_data(TRANSACTION_FILE)
+
+    if not products:
+        print("Produk kosong.")
+        return
+
+    view_products()
+
+    cart = []
+    total = 0
+
+    while True:
+        product_id = input("\nMasukkan ID produk (atau 'q' untuk selesai): ")
+
+        if product_id.lower() == "q":
+            break
+
+        product = next((p for p in products if p["id"] == int(product_id)), None)
+
+        if not product:
+            print("❌ Produk tidak ditemukan!")
+            continue
+
+        qty = int(input("Jumlah: "))
+        subtotal = product["price"] * qty
+        total += subtotal
+
+        cart.append({"name": product["name"], "qty": qty, "subtotal": subtotal})
+
+        print(f"✔ Ditambahkan: {product['name']} x{qty}")
+
+    if not cart:
+        print("Tidak ada transaksi.")
+        return
+
+    transaction = {"items": cart, "total": total}
+
+    transactions.append(transaction)
+    save_data(TRANSACTION_FILE, transactions)
+    # ✅ PINDAHKAN KE SINI
+    print("\n✅ Transaksi berhasil!")
+    print(f"Total: Rp{total}")
+
+    print("\n=== STRUK ===")
+    for item in cart:
+        print(f"{item['name']} x{item['qty']} = Rp{item['subtotal']}")
+    print(f"TOTAL: Rp{total}")
+
+
+def sales_report():
+    transactions = load_data(TRANSACTION_FILE)
+
+    if not transactions:
+        print("Belum ada transaksi.")
+        return
+
+    total_sales = 0
+    total_transactions = len(transactions)
+    product_summary = {}
+
+    for trx in transactions:
+        total_sales += trx["total"]
+
+        for item in trx["items"]:
+            name = item["name"]
+            qty = item["qty"]
+
+            if name not in product_summary:
+                product_summary[name] = 0
+
+            product_summary[name] += qty
+
+    # cari produk terlaris
+    best_product = max(product_summary, key=product_summary.get)
+
+    print("\n=== LAPORAN PENJUALAN ===")
+    print(f"Total Transaksi: {total_transactions}")
+    print(f"Total Penjualan: Rp{total_sales}")
+    print(f"Produk Terlaris: {best_product}")
+
+    print("\nDetail Penjualan:")
+    for name, qty in product_summary.items():
+        print(f"{name}: {qty} terjual")
+
+
 def main():
     while True:
         print("\n=== POS MENU ===")
         print("1. Tambah Produk")
         print("2. Lihat Produk")
-        print("3. Keluar")
+        print("3. Transaksi")
+        print("4. Laporan Penjualan")
+        print("5. Keluar")
 
         choice = input("Pilih menu: ")
 
@@ -57,6 +146,10 @@ def main():
         elif choice == "2":
             view_products()
         elif choice == "3":
+            create_transaction()
+        elif choice == "4":
+            sales_report()
+        elif choice == "5":
             print("Bye!")
             break
         else:
